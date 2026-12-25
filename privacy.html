@@ -16,8 +16,8 @@
 <h2>1. The short version</h2>
 <ul>
   <li>Everything you type, measure, record or photograph in the App stays on your device. The App has no account and no server of its own.</li>
-  <li>The only information that leaves your device goes to Google, for showing ads and for processing the ad-removal purchase.</li>
-  <li>If you buy ad removal, no ads are shown and the Google Mobile Ads SDK does not load ads.</li>
+  <li>Information leaves your device only for these purposes: showing ads, processing the ad-removal purchase, usage data from the text-from-photo tool (sections 3 to 5), and what a place search, map link or network test needs when you use one (section 6). Your photos and the text read from them are not sent.</li>
+  <li>If you buy ad removal, no ads are shown and the Google Mobile Ads SDK does not load ads. The text-from-photo tool still sends the usage data described in section 5 if you use it.</li>
 </ul>
 
 <h2>2. Information kept only on your device</h2>
@@ -26,6 +26,7 @@
   <li>Values you enter in tools, favorites, recently used tools and settings</li>
   <li>Voice recordings made with the voice recorder</li>
   <li>Images you open in the image tools (they are processed on the device; results are saved only where you choose)</li>
+  <li>Photos you read with the text-from-photo tool, and the text found in them. A photo taken from within the tool is kept in the App’s temporary storage.</li>
   <li>Camera images used by the QR scanner, magnifier, mirror, color picker and distance &amp; height tool (processed live, not stored)</li>
   <li>Your precise location, read by the speedometer only while its screen is open, to calculate speed and distance. It is not saved after you leave the screen and is never sent anywhere.</li>
   <li>Sensor readings such as steps, light level, sound level and orientation</li>
@@ -39,10 +40,16 @@
 <h2>4. Purchases (Google Play Billing)</h2>
 <p>The ad-removal purchase is handled by Google Play. The developer does not receive your payment details. The App only checks with Google Play whether the purchase was made.</p>
 
-<h2>5. Permissions</h2>
+<h2>5. Text from photo (Google ML Kit)</h2>
+<p>The text-from-photo tool uses Google ML Kit through Google Play services. The photo and the text read from it are processed on your device and are not sent to Google or the developer.</p>
+<p>When you use this tool, ML Kit sends Google data about the device and how the feature is used: device details (such as manufacturer, model and OS version), the App’s package name and version, device and per-installation identifiers, processing time, image format and resolution, the size of the input and output, events such as downloads and readings, and error codes. Google uses it for diagnostics and usage analytics and to maintain and improve ML Kit. It is encrypted in transit. This also applies if you bought ad removal. If you do not read a photo with this tool, the App does not start ML Kit.</p>
+<p>The first time you use a language, Google Play services downloads its reading data. ML Kit may also contact Google for fixes and updated data.</p>
+<p>See the <a href="https://developers.google.com/ml-kit/terms">ML Kit terms and privacy information</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<h2>6. Permissions</h2>
 <table>
   <tr><th>Permission</th><th>Used for</th></tr>
-  <tr><td>Camera</td><td>QR scanner, magnifier, mirror, color picker, flashlight, distance &amp; height</td></tr>
+  <tr><td>Camera</td><td>QR scanner, magnifier, mirror, color picker, flashlight, distance &amp; height, taking a photo in the text-from-photo tool</td></tr>
   <tr><td>Microphone</td><td>Sound meter, tuner, spectrum analyzer, voice recorder</td></tr>
   <tr><td>Physical activity</td><td>Pedometer</td></tr>
   <tr><td>Precise location</td><td>Speedometer (GPS), only while its screen is open</td></tr>
@@ -50,19 +57,19 @@
   <tr><td>NFC</td><td>Reading and writing NFC tags, only while that screen is open. What is read stays on your phone</td></tr>
   <tr><td>Foreground service, notifications</td><td>Keeping the flashlight on after you turn it on from the widget or Quick Settings tile, and running the GPS simulator while you have it on; each shows a notification to turn it off</td></tr>
   <tr><td>Mock location (Developer options)</td><td>GPS simulator: only after you choose Allkit as the mock location app yourself. It sends the position you entered to your phone's own location system. When you look up an address or a short map link, the address is sent to your phone's geocoding service (usually Google) and the short link is opened at its link service to read where it points; saved places stay on your phone</td></tr>
-  <tr><td>Photos, text and PDFs shared to Allkit</td><td>When you share a photo, text or a PDF to Allkit, or pick Allkit after selecting text, it is opened in the tool you choose and processed on your phone only</td></tr>
-  <tr><td>Internet, network and Wi-Fi state</td><td>Ads, the ping tool, and showing your own network and Wi-Fi information</td></tr>
+  <tr><td>Photos, text and PDFs shared to Allkit</td><td>When you share a photo, text or a PDF to Allkit, or pick Allkit after selecting text, it is opened in the tool you choose and processed on your phone only (the text-from-photo tool also sends the usage data described in section 5)</td></tr>
+  <tr><td>Internet, network and Wi-Fi state</td><td>Ads, the ping tool, usage data and reading data for the text-from-photo tool, and showing your own network and Wi-Fi information</td></tr>
   <tr><td>Vibration</td><td>Timer alerts and haptic feedback</td></tr>
 </table>
 <p>Each permission is requested only when you open a tool that needs it. Denying one affects only that tool.</p>
 
-<h2>6. Children</h2>
+<h2>7. Children</h2>
 <p>The App is not directed at children under 13 and does not knowingly collect information from them.</p>
 
-<h2>7. Changes to this policy</h2>
+<h2>8. Changes to this policy</h2>
 <p>This policy may be updated when the law or the App changes. The updated policy takes effect when it is posted on this page.</p>
 
-<h2>8. Contact</h2>
+<h2>9. Contact</h2>
 <p>Email: <a href="mailto:teto.appdev@gmail.com">teto.appdev@gmail.com</a></p>
 
 <footer>Allkit (developer: jimayann)</footer>
